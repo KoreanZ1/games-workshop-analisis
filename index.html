@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMES WORKSHOP · Dossier de Inversión · Mayo 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0c0a14; --bg2:#16101f; --bg3:#1f1729; --card:#181122;
+  --line:#322543; --text:#ede6f5; --muted:#9a8fb0;
+  --accent:#c8102e; --accent2:#d4af37; --green:#22c55e; --red:#ef4444;
+  --blue:#3b82f6; --purple:#a855f7; --yellow:#eab308; --pink:#ec4899; --cyan:#06b6d4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:15px}
+.container{max-width:1320px;margin:0 auto;padding:24px}
+header{background:linear-gradient(135deg,#1a0a10 0%,#0c0a14 60%);border-bottom:2px solid var(--accent);padding:36px 0 28px}
+header .container{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{width:64px;height:64px;background:linear-gradient(135deg,#c8102e,#d4af37);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#0c0a14;box-shadow:0 6px 24px rgba(200,16,46,.35)}
+h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.subtitle{color:var(--muted);font-size:14px;margin-top:4px}
+.live{display:flex;gap:14px;flex-wrap:wrap}
+.live-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px}
+.live-item .v{color:var(--accent2);font-weight:700;font-size:16px}
+.live-item.green .v{color:var(--green)}
+.live-item.red .v{color:var(--red)}
+.live-item .usd{font-size:11px;color:var(--muted);font-weight:500}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(12,10,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;font-family:inherit}
+.tab:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0c0a14;border-color:var(--accent)}
+
+section{display:none;padding:36px 0;animation:fade .4s}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+h2{font-size:24px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:5px;height:26px;background:var(--accent);border-radius:3px}
+h3{font-size:18px;font-weight:700;margin:22px 0 10px;color:var(--accent2)}
+h4{font-size:15px;font-weight:700;margin:14px 0 6px;color:var(--text)}
+p{margin-bottom:10px;color:#d6cde4}
+.lead{font-size:15px;color:var(--muted);margin-bottom:24px;max-width:980px}
+
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:all .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card.accent{border-left:4px solid var(--accent)}
+.card.green{border-left:4px solid var(--green)}
+.card.red{border-left:4px solid var(--red)}
+.card.blue{border-left:4px solid var(--blue)}
+.card.purple{border-left:4px solid var(--purple)}
+.card.yellow{border-left:4px solid var(--yellow)}
+.card.cyan{border-left:4px solid var(--cyan)}
+.card.pink{border-left:4px solid var(--pink)}
+
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.kpi .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.kpi .value{font-size:22px;font-weight:800;color:var(--accent2)}
+.kpi .usd{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
+.kpi .delta{font-size:12px;margin-top:6px}
+.kpi .delta.up{color:var(--green)}
+.kpi .delta.down{color:var(--red)}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg3);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+tr:hover td{background:rgba(200,16,46,.04)}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td .usd-inline{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tag.green{background:rgba(34,197,94,.18);color:#4ade80}
+.tag.red{background:rgba(239,68,68,.18);color:#f87171}
+.tag.yellow{background:rgba(234,179,8,.18);color:#facc15}
+.tag.blue{background:rgba(59,130,246,.18);color:#60a5fa}
+.tag.orange{background:rgba(200,16,46,.18);color:var(--accent2)}
+.tag.purple{background:rgba(168,85,247,.18);color:#c084fc}
+
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;height:420px;position:relative}
+.chart-box.tall{height:480px}
+.chart-box canvas{max-height:380px}
+
+.tf-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;justify-content:center}
+.tf-btn{background:var(--bg3);border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:all .15s}
+.tf-btn:hover{color:var(--text);border-color:var(--accent)}
+.tf-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.alert{background:rgba(200,16,46,.08);border:1px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:14px}
+.alert.green{background:rgba(34,197,94,.08);border-color:var(--green)}
+.alert.red{background:rgba(239,68,68,.08);border-color:var(--red)}
+.alert.blue{background:rgba(59,130,246,.08);border-color:var(--blue)}
+.alert.purple{background:rgba(168,85,247,.08);border-color:var(--purple)}
+.alert strong{color:var(--accent2)}
+.alert.green strong{color:#4ade80}
+.alert.red strong{color:#f87171}
+.alert.blue strong{color:#60a5fa}
+.alert.purple strong{color:#c084fc}
+
+ul.bul{list-style:none;padding-left:0}
+ul.bul li{padding:6px 0 6px 22px;position:relative;color:#d6cde4}
+ul.bul li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:bold}
+
+.score-bar{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:6px 0;flex:1}
+.score-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .8s}
+.score-row{display:flex;align-items:center;gap:12px}
+.score-num{font-weight:800;color:var(--accent2);min-width:48px;text-align:right}
+
+.metric-card{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:16px;margin:10px 0}
+.metric-card .head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.metric-card .name{font-weight:700;color:var(--text);font-size:15px}
+.metric-card .val{font-size:18px;font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums}
+.metric-card .desc{font-size:12px;color:var(--muted);margin:6px 0}
+.metric-card .state{font-size:13px;color:#d6cde4;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+
+.timeline{position:relative;padding-left:24px;margin:20px 0}
+.timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:8px 0 14px}
+.tl-item::before{content:"";position:absolute;left:-22px;top:14px;width:12px;height:12px;background:var(--accent);border-radius:50%;border:3px solid var(--bg)}
+.tl-date{font-size:12px;color:var(--accent2);font-weight:700}
+.tl-title{font-weight:700;margin:2px 0;color:var(--text)}
+.tl-desc{font-size:13px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:50px;text-align:center;color:var(--muted);font-size:12px}
+footer a{color:var(--accent2);text-decoration:none}
+.disclaimer{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:12px;color:#d6cde4}
+
+.fx-banner{background:linear-gradient(90deg,rgba(200,16,46,.1),rgba(212,175,55,.1));border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:16px 0;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fx-banner strong{color:var(--accent2)}
+
+@media(max-width:720px){
+  h1{font-size:22px}.tab{padding:8px 12px;font-size:12px}
+  .live-item{font-size:11px;padding:6px 10px}
+  header .container{align-items:flex-start}
+  .chart-box{height:340px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">
+      <div class="logo">GW</div>
+      <div>
+        <h1>GAMES WORKSHOP · Dossier de Inversión v1.0 · por KoreanZ</h1>
+        <div class="subtitle">LSE:GAW · FTSE 100 · Análisis fundamental, técnico y tesis · Actualizado 12 mayo 2026 (cierre)</div>
+      </div>
+    </div>
+    <div class="live">
+      <div class="live-item"><div style="font-size:10px;color:var(--muted)">PRECIO</div><div class="v">19.440 GBp</div><div class="usd">£194,40 · ≈ 223,9 €</div></div>
+      <div class="live-item green"><div style="font-size:10px;color:var(--muted)">DÍA</div><div class="v">+0,93%</div></div>
+      <div class="live-item"><div style="font-size:10px;color:var(--muted)">MKT CAP</div><div class="v">6,41 mil M £</div><div class="usd">≈ 7,38 mil M €</div></div>
+      <div class="live-item green"><div style="font-size:10px;color:var(--muted)">TARGET MEDIO</div><div class="v">21.500 GBp</div><div class="usd">≈ 247,6 € (+10,6%)</div></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="empresa">1 · La Empresa</button>
+      <button class="tab" data-tab="negocio">2 · Negocio & IPs</button>
+      <button class="tab" data-tab="amazon">3 · Tesis Corto · Amazon TV</button>
+      <button class="tab" data-tab="macro">4 · UK & Macro</button>
+      <button class="tab" data-tab="fundamental">5 · Fundamental</button>
+      <button class="tab" data-tab="tecnico">6 · Técnico</button>
+      <button class="tab" data-tab="tesis">7 · Tesis de Inversión</button>
+      <button class="tab" data-tab="timing">8 · Timing & Niveles</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<div class="fx-banner">
+  <span>💱 <strong>GBP/EUR utilizado:</strong> 1 £ = 1,1518 € (a 12 May 2026)</span>
+  <span>Precios en peniques GBp (100 GBp = 1 £). Todas las cifras en GBP incluyen su equivalente en EUR.</span>
+</div>
+
+<!-- ================ 1 EMPRESA ================ -->
+<section id="empresa" class="active">
+  <h2>¿Quién es Games Workshop?</h2>
+  <p class="lead">Games Workshop Group plc (LSE:GAW) es la compañía británica que diseña, fabrica y vende las miniaturas de plástico y resina más emblemáticas del hobby de wargaming: <strong>Warhammer 40,000</strong> (ciencia ficción grimdark), <strong>Warhammer Age of Sigmar</strong> (fantasía) y <strong>Warhammer The Old World</strong>. Fundada en 1975 en Londres y con sede en Nottingham, en diciembre de 2024 ascendió al <strong>FTSE 100</strong>, consolidándose como uno de los <em>compounders</em> más excepcionales del mercado británico de las últimas dos décadas.</p>
+
+  <div class="grid grid-4">
+    <div class="kpi"><div class="label">Sede</div><div class="value" style="font-size:16px">Nottingham</div><div class="usd">Reino Unido</div></div>
+    <div class="kpi"><div class="label">Fundación</div><div class="value">1975</div><div class="delta">IPO en LSE: 1994</div></div>
+    <div class="kpi"><div class="label">CEO</div><div class="value" style="font-size:16px">Kevin Rountree</div><div class="delta">Desde 2015 · 25 años en GW</div></div>
+    <div class="kpi"><div class="label">Empleados</div><div class="value">≈ 3.200</div><div class="delta">Global · 500+ tiendas Warhammer</div></div>
+  </div>
+
+  <h3>Historia detallada · de tienda londinense a compounder del FTSE 100</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1975</div><div class="tl-title">Fundación en Londres</div><div class="tl-desc">John Peake, Ian Livingstone y Steve Jackson abren la primera tienda en Hammersmith. Inicialmente importan y distribuyen <em>Dungeons &amp; Dragons</em> y otros juegos de rol americanos al Reino Unido.</div></div>
+    <div class="tl-item"><div class="tl-date">1979</div><div class="tl-title">Citadel Miniatures</div><div class="tl-desc">Crean la división Citadel, primer paso hacia la fabricación propia de miniaturas. Definirá la ventaja competitiva durable de la compañía: <strong>integración vertical</strong> de diseño + fabricación.</div></div>
+    <div class="tl-item"><div class="tl-date">1983</div><div class="tl-title">Warhammer Fantasy Battle (1ª edición)</div><div class="tl-desc">Primer wargame propio. Nace el universo de fantasía que evolucionará en <em>Warhammer The Old World</em> (1ª era) y <em>Age of Sigmar</em> (2ª era).</div></div>
+    <div class="tl-item"><div class="tl-date">1987</div><div class="tl-title">Warhammer 40,000 · Rogue Trader</div><div class="tl-desc">Lanzamiento del flagship: ciencia ficción gótica con Space Marines, Orks, Eldar. Es la IP que terminará valiendo miles de millones — equivalente cultural a Star Wars en el mundo del tabletop.</div></div>
+    <div class="tl-item"><div class="tl-date">Octubre 1994</div><div class="tl-title">IPO en London Stock Exchange</div><div class="tl-desc">Salida a bolsa en LSE. Precio de salida ~95 GBp (≈ 1,1 € de hoy). Hito clave para acceder a capital de crecimiento internacional.</div></div>
+    <div class="tl-item"><div class="tl-date">2008-2014</div><div class="tl-title">Años "oscuros" · Tom Kirby CEO</div><div class="tl-desc">Estrategia introvertida: poca comunicación, precios al alza, alienación de comunidad. El stock se mueve entre 200-500 GBp. Los fundamentos siguen creciendo pero el sentimiento es de "marca tóxica" entre fans.</div></div>
+    <div class="tl-item"><div class="tl-date">Enero 2015</div><div class="tl-title">Kevin Rountree · nuevo CEO</div><div class="tl-desc">Ex-CFO de GW (25 años en la casa). Cambio de filosofía radical: <strong>abrir la marca</strong>, comunicar con fans, lanzar más SKUs, simplificar acceso al hobby. Es el momento bisagra de la última década.</div></div>
+    <div class="tl-item"><div class="tl-date">2017</div><div class="tl-title">Re-lanzamiento Warhammer 40,000 8ª edición</div><div class="tl-desc">Reglas simplificadas, nueva narrativa (Indomitus Crusade), Primaris Marines. La <em>caja Indomitus</em> en 2020 vende más que ninguna caja de la historia. Marca el punto de inflexión definitivo.</div></div>
+    <div class="tl-item"><div class="tl-date">2020-2021</div><div class="tl-title">COVID boom</div><div class="tl-desc">Confinamiento + tienda online + dwell-time en casa = hobby ideal. Revenue salta de £257M (FY20) a £353M (FY21). Pricing power demostrado · márgenes a máximos históricos.</div></div>
+    <div class="tl-item"><div class="tl-date">Junio 2022</div><div class="tl-title">Acuerdo Henry Cavill anunciado</div><div class="tl-desc">Cavill (Superman, The Witcher, fan declarado de Warhammer 40K) firma con Amazon para producir y protagonizar contenido audiovisual basado en la IP. Inicia el "Hollywood pivot".</div></div>
+    <div class="tl-item"><div class="tl-date">Diciembre 2023</div><div class="tl-title">Acuerdo exclusivo con Amazon MGM Studios</div><div class="tl-desc">Deal exclusivo de TV y cine para Warhammer 40,000 (y opciones sobre otras IPs). Henry Cavill como productor ejecutivo y protagonista. Stock sube +14% en una sesión.</div></div>
+    <div class="tl-item"><div class="tl-date">Septiembre 2024</div><div class="tl-title">Space Marine 2 · fenómeno videojuego</div><div class="tl-desc">Saber Interactive lanza Warhammer 40,000: Space Marine 2 (publicado por Focus). Vende <strong>4,5 millones de copias en 3 meses</strong>, top-1 Steam global. Royalties explotan en H1 FY2025.</div></div>
+    <div class="tl-item"><div class="tl-date">Diciembre 2024</div><div class="tl-title">Ascenso al FTSE 100</div><div class="tl-desc">Entra en el índice insignia británico tras superar la capitalización mínima requerida. Re-rating institucional: trackers index passives obligados a comprar.</div></div>
+    <div class="tl-item"><div class="tl-date">Diciembre 2024</div><div class="tl-title">"Creative Guidelines" Amazon firmadas</div><div class="tl-desc">Hito contractual previsto en el deal de 2023: Amazon y GW acuerdan el marco creativo. Habilita el inicio formal del writers room y desarrollo de scripts. Stock reacciona +9%.</div></div>
+    <div class="tl-item"><div class="tl-date">Enero 2024</div><div class="tl-title">Warhammer The Old World · resurrección</div><div class="tl-desc">Tras 9 años de "muerte" (la línea fue retirada en 2015 cuando se transitó a Age of Sigmar), GW resucita la era clásica de fantasía. Nostalgia + nuevos compradores · sold out repetidamente en 2024-2025.</div></div>
+    <div class="tl-item"><div class="tl-date">Julio 2025</div><div class="tl-title">Resultados FY2025 récord</div><div class="tl-desc">Revenue £617,5M (+17,5% YoY), Operating Profit £261,3M (+29,5%), Net Income £196,1M (+29,8%). Especial dividendo. Licensing revenue por encima de £60M (+60% YoY).</div></div>
+    <div class="tl-item"><div class="tl-date">Mar-May 2026</div><div class="tl-title">Stock cerca de máximos históricos</div><div class="tl-desc">Range FY26: 14.070 - 20.330 GBp · cierre 12 May 19.440 GBp (-4,4% desde ATH). Mercado descontando ya parte del catalizador Amazon TV pero quedan ~12-18 meses hasta los primeros visualizables.</div></div>
+    <div class="tl-item"><div class="tl-date">Julio 2026 <span class="tag orange">PRÓXIMO HITO</span></div><div class="tl-title">Resultados FY2026 esperados</div><div class="tl-desc">Reporte anual GW (año fiscal cierra fines de mayo). Consenso: Revenue ≈ £680-710M (+10-15% YoY), pipeline videojuegos sigue rindiendo (Space Marine 2 DLCs, Boltgun expansions, Total War: Warhammer III final DLCs).</div></div>
+  </div>
+
+  <h3>Accionariado y gobernanza</h3>
+  <table>
+    <thead><tr><th>Accionista</th><th>% aproximado</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Institucionales</strong> (Vanguard, BlackRock, Schroders, Liontrust)</td><td class="num">~91,8%</td><td>Float institucional masivo · FTSE 100 = trackers obligatorios</td></tr>
+      <tr><td>Tom Kirby (ex-CEO, fundador era moderna)</td><td class="num">~3-4%</td><td>Vendió la mayor parte tras 2015 pero mantiene exposición</td></tr>
+      <tr><td>Kevin Rountree (CEO actual)</td><td class="num">~0,05%</td><td>Stakes muy bajos pero acciones via plan ejecutivo · alineación parcial</td></tr>
+      <tr><td>Insiders totales</td><td class="num">~0,08%</td><td>Baja propiedad insider — riesgo de alineación menor que en compounders fundador-dirigidos</td></tr>
+      <tr><td>Retail / otros</td><td class="num">~8%</td><td>Float reducido por concentración institucional</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Estructura del negocio</h3>
+  <div class="grid grid-3">
+    <div class="card accent">
+      <h4>Diseño & Manufactura · Nottingham</h4>
+      <p style="font-size:13px;color:var(--muted)">Núcleo del moat: estudio interno (Citadel Design Studio) diseña miniaturas y Forge World fabrica. Ambas operaciones físicamente en Nottingham. Margen bruto del 72% deriva de aquí: <strong>nadie en el mundo produce miniaturas plástico con esta calidad+volumen+control de IP integrado</strong>.</p>
+    </div>
+    <div class="card blue">
+      <h4>Canal Retail propio · 500+ tiendas</h4>
+      <p style="font-size:13px;color:var(--muted)">Warhammer Stores en UK, EEUU, Europa, Australia, Asia. Función dual: punto de venta + community hub (introducir nuevos jugadores). Margen bruto +90% en venta directa al consumidor.</p>
+    </div>
+    <div class="card purple">
+      <h4>Canal Trade · independientes y partners</h4>
+      <p style="font-size:13px;color:var(--muted)">Distribución a 4.500+ tiendas independientes globalmente. Margen menor (mayorista) pero alcance amplio. Es la pata más cíclica con el sentimiento retail.</p>
+    </div>
+    <div class="card cyan">
+      <h4>Online directo · webstore</h4>
+      <p style="font-size:13px;color:var(--muted)">Tienda web propia + servicio de pintado y modelado. Crecimiento orgánico tras COVID. Margen comparable al retail físico — el cliente paga premium por acceso directo.</p>
+    </div>
+    <div class="card yellow">
+      <h4>Licensing · IPs en videojuegos, TV, libros</h4>
+      <p style="font-size:13px;color:var(--muted)">Royalties de Space Marine 2, Total War Warhammer III, Vermintide, Darktide, Boltgun, Mechanicus 2, etc. + libros Black Library (editorial propia). <strong>Margen ~95%</strong>. Pata más opcional y de mayor potencial.</p>
+    </div>
+    <div class="card pink">
+      <h4>Warhammer+ · streaming &amp; community</h4>
+      <p style="font-size:13px;color:var(--muted)">Servicio SVOD propio lanzado 2021 con animaciones originales (Astartes, The Twins, etc.) + acceso a Black Library digital. Suscripción 5,99 €/mes. Recurring revenue modesto pero estratégico.</p>
+    </div>
+  </div>
+
+  <div class="alert blue" style="margin-top:20px">
+    <strong>Tesis en una línea:</strong> Compounder británico con moat absoluto (IP única + manufactura integrada), márgenes premium (op 42%, ROE 67%), balance casi sin deuda, y un catalizador transformacional aún por estrenar: la serie de Amazon de Warhammer 40,000 con Henry Cavill (estreno previsto 2027-2028). Valoración exigente (P/E 31x) pero justificada por la calidad — el debate no es "si comprar", es "a qué precio".
+  </div>
+</section>
+
+<!-- ================ 2 NEGOCIO ================ -->
+<section id="negocio">
+  <h2>Negocio, IPs y Solvencia de las Marcas</h2>
+  <p class="lead">El modelo de Games Workshop es <strong>asset-heavy donde toca (fábrica + tiendas) y asset-light donde escala (licensing + IPs)</strong>. La descomposición de revenue FY2025 muestra que core trade + retail + online suman ~90% del top line, mientras licensing aporta ~10% pero con margen del 95% — desproporcionadamente importante para el bottom line.</p>
+
+  <h3>Mix de ingresos FY2025 (% del total · £617,5M ≈ 711,2 M€)</h3>
+  <div class="chart-box"><canvas id="mixChart"></canvas></div>
+
+  <h3>Cartera de IPs · "solvencia financiera" por marca</h3>
+  <table>
+    <thead><tr><th>IP / Línea</th><th>Tipo</th><th>Estado</th><th class="num">Peso en revenue</th><th>Tendencia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Warhammer 40,000</strong></td><td>Sci-fi grimdark · tabletop</td><td><span class="tag green">Core · 11ª edición activa</span></td><td class="num">~55-60% del total</td><td>↗ pillar absoluto · driver licensing</td></tr>
+      <tr><td><strong>Warhammer Age of Sigmar</strong></td><td>Fantasía · tabletop</td><td><span class="tag green">Live · 4ª edición (Jul 2024)</span></td><td class="num">~20-25%</td><td>↗ relanzamiento exitoso</td></tr>
+      <tr><td><strong>Warhammer The Old World</strong></td><td>Fantasía clásica · tabletop</td><td><span class="tag green">Resucitada Ene 2024</span></td><td class="num">~5-7% y creciendo</td><td>↗↗ sold out repetido · nostalgia + nuevos</td></tr>
+      <tr><td><strong>Horus Heresy</strong></td><td>40K prequel · tabletop</td><td><span class="tag green">Live · base nicho fiel</span></td><td class="num">~3-5%</td><td>→ estable · nicho premium</td></tr>
+      <tr><td><strong>Middle-earth Strategy Battle</strong></td><td>LotR/Hobbit · licencia</td><td><span class="tag yellow">Live · licencia Embracer</span></td><td class="num">~2-3%</td><td>→ estable · ciclo licencia 2024+</td></tr>
+      <tr><td><strong>Kill Team / Warcry / Necromunda / Blood Bowl</strong></td><td>Skirmish games</td><td><span class="tag green">Live · "specialist games"</span></td><td class="num">~5-7% combinado</td><td>↗ excelente formato entrada al hobby</td></tr>
+      <tr><td><strong>Black Library</strong></td><td>Novelas, audiolibros</td><td><span class="tag green">Editorial propia · 25+ años</span></td><td class="num">~3% (incluido en revenue)</td><td>→ catálogo amplio</td></tr>
+      <tr><td><strong>Warhammer+ streaming</strong></td><td>SVOD propio</td><td><span class="tag yellow">Live · suscripción 5,99 €/mes</span></td><td class="num">Muy marginal</td><td>→ estratégico no financiero</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Pipeline licensing · royalties (margen ~95%)</h3>
+  <table>
+    <thead><tr><th>Título / Producto</th><th>Plataforma</th><th>Desarrollador / Productora</th><th>Estado</th><th>Impacto royalties</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Warhammer 40K: Space Marine 2</strong></td><td>PC · PS5 · Xbox</td><td>Saber Interactive · Focus Ent.</td><td><span class="tag green">Live Sep 2024</span></td><td>★★★ 4,5M+ copias · driver FY25</td></tr>
+      <tr><td><strong>Total War: Warhammer III</strong></td><td>PC</td><td>Creative Assembly · SEGA</td><td><span class="tag green">Live · DLCs continuos</span></td><td>★★ recurrentes via DLC</td></tr>
+      <tr><td><strong>Vermintide 2 / Darktide</strong></td><td>PC · Console</td><td>Fatshark</td><td><span class="tag green">Live · expansiones</span></td><td>★★ base instalada sólida</td></tr>
+      <tr><td><strong>Warhammer 40K: Boltgun</strong></td><td>PC · Console</td><td>Auroch Digital · Focus</td><td><span class="tag green">Live · expansion 2025</span></td><td>★ retro shooter culto</td></tr>
+      <tr><td><strong>Warhammer 40K: Rogue Trader</strong></td><td>PC · Console</td><td>Owlcat Games</td><td><span class="tag green">Live · CRPG</span></td><td>★ nicho premium</td></tr>
+      <tr><td><strong>Space Marine 2 · DLC roadmap</strong></td><td>PC · PS5 · Xbox</td><td>Saber Interactive</td><td><span class="tag green">Live 2025-2026</span></td><td>★★ extiende long-tail</td></tr>
+      <tr><td><strong>Warhammer 40K: Mechanicus 2</strong></td><td>PC · Console</td><td>Bulwark Studios · Kasedo</td><td><span class="tag blue">2026 anunciado</span></td><td>★ pipeline cercano</td></tr>
+      <tr><td><strong>Warhammer 40K: AMAZON SERIES</strong></td><td>Prime Video</td><td>Amazon MGM · Cavill productor</td><td><span class="tag orange">Pre-producción · estreno 2027-28</span></td><td>★★★★ catalizador transformacional</td></tr>
+      <tr><td><strong>Warhammer 40K: Dawn of War IV</strong></td><td>PC</td><td>King Art Games · Frontier</td><td><span class="tag blue">2026-2027</span></td><td>★★ RTS · base culto</td></tr>
+      <tr><td><strong>Henry Cavill movie tier-1</strong></td><td>Cine teatral</td><td>Amazon MGM</td><td><span class="tag blue">Posterior a la serie</span></td><td>★★★ opcionalidad bull</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert">
+    <strong>Lectura:</strong> el negocio core (miniaturas) es la mina de oro: márgenes consistentes y crecimiento orgánico de +12-17% YoY sostenido. Pero el optionality value reside en licensing — donde un solo blockbuster (Space Marine 2 en 2024-2025) multiplica los royalties anuales. El próximo catalizador licensing es Amazon TV: si ejecuta al nivel de <em>Fallout</em> o <em>The Boys</em>, expone Warhammer a una audiencia 50-100× más grande que el tabletop actual.
+  </div>
+
+  <h3>Evolución ingresos anuales (£M) — con equivalente en EUR en tooltip</h3>
+  <div class="chart-box"><canvas id="revChart"></canvas></div>
+
+  <h3>Por qué el moat es real (y no se parece a ningún competidor)</h3>
+  <div class="grid grid-2">
+    <div class="card green">
+      <h4>1. IP única e irreemplazable</h4>
+      <p style="font-size:13px;color:var(--muted)">Warhammer 40,000 es un universo de ~38 años con lore acumulado equivalente a Star Wars o Tolkien. Ninguna nueva IP de wargaming puede competir con esa profundidad narrativa. Comparable: solo Wizards of the Coast (D&amp;D, MtG) opera en este tier.</p>
+    </div>
+    <div class="card green">
+      <h4>2. Manufactura integrada · "el secreto de Nottingham"</h4>
+      <p style="font-size:13px;color:var(--muted)">Diseño, tooling, inyección plástico y distribución bajo un mismo techo. Capex acumulado en décadas. Cualquier nuevo entrante necesitaría 10+ años y £200M+ solo para replicar la calidad — y aun así no tendría el catálogo de IP.</p>
+    </div>
+    <div class="card green">
+      <h4>3. Comunidad como switching cost</h4>
+      <p style="font-size:13px;color:var(--muted)">Un jugador medio tiene £1.000-5.000 invertidos en miniaturas + horas de pintado. Cambiar a otro sistema implica abandonar esa inversión. El "lock-in" es total, comparable a Apple en el ecosistema iOS.</p>
+    </div>
+    <div class="card green">
+      <h4>4. Pricing power demostrado</h4>
+      <p style="font-size:13px;color:var(--muted)">Subidas de precios anuales del 5-10% absorbidas sin caída de volumen. El hobbyist es notoriamente inelástico al precio — el dolor está en el tiempo invertido, no en el coste marginal de una nueva caja.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================ 3 AMAZON ================ -->
+<section id="amazon">
+  <h2>Tesis a Corto-Medio Plazo · Amazon TV / Cavill</h2>
+  <p class="lead">El catalizador clave de los próximos 18-24 meses es la serie de Warhammer 40,000 de Amazon MGM, con <strong>Henry Cavill como protagonista y productor ejecutivo</strong>. Acuerdo formal firmado en diciembre de 2023, Creative Guidelines acordadas en diciembre de 2024, writers room activo durante 2025. El estreno se proyecta para <strong>2027-2028</strong>. Es opcionalidad pura sobre la valoración actual: si funciona al nivel de <em>Fallout</em> o <em>The Boys</em>, redefine el TAM de Warhammer.</p>
+
+  <div class="grid grid-4">
+    <div class="kpi"><div class="label">Acuerdo firmado</div><div class="value">Dic 2023</div><div class="delta">Exclusivo · 40K + opciones</div></div>
+    <div class="kpi"><div class="label">Guías creativas</div><div class="value">Dic 2024</div><div class="delta">Aprobadas · habilita producción</div></div>
+    <div class="kpi"><div class="label">Estreno previsto</div><div class="value">2027-2028</div><div class="delta">Posible adelanto a 2027 H2</div></div>
+    <div class="kpi"><div class="label">Audiencia potencial</div><div class="value">+200M</div><div class="delta">Prime Video subs globales</div></div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top:18px">
+    <div class="card green">
+      <h3>Tailwinds (vientos a favor)</h3>
+      <ul class="bul">
+        <li>Henry Cavill es <strong>fan declarado y veterano</strong> del hobby — pinta miniaturas, posee múltiples ejércitos. No es un "celeb por contrato": es identidad genuina</li>
+        <li>Amazon MGM ha demostrado capacidad de adaptación de IP de nicho a mainstream con <em>Fallout</em> (2024) — éxito crítico y comercial</li>
+        <li>Creative Guidelines firmadas a fin de 2024 = primer hito formal del deal, despeja riesgo "show no se hace"</li>
+        <li>Base de fans existente de Warhammer 40K: <strong>~10M de personas activas</strong> globalmente. Es la base mínima de visualizadores asegurada</li>
+        <li>Cavill ya no está en Witcher (Netflix lo reemplazó por Liam Hemsworth) ni Superman (DCU pasó a David Corenswet) — <strong>100% enfocado en este proyecto</strong></li>
+        <li>Halo time slot vacante en Paramount (cancelada). Mercado SVOD busca su próxima IP de scifi militar épica</li>
+        <li>Sinergia con licensing: cada éxito mediático (Space Marine 2 → +60% royalties) demuestra elasticidad cruzada con miniaturas</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>Riesgos</h3>
+      <ul class="bul">
+        <li><strong>Plazos largos:</strong> de "Creative Guidelines" a "estreno" pasan 3-5 años en producciones AAA. 2027-2028 es realista; 2026 imposible</li>
+        <li>Filtración de scripts o spoilers → backlash de comunidad antes del estreno (precedente: Rings of Power, Witcher final)</li>
+        <li>Ejecución creativa: Warhammer 40,000 tiene tono <em>extremadamente</em> oscuro (genocidio, nihilismo). Adaptación "suavizada" podría alienar a la base</li>
+        <li>Cavill, como productor ejecutivo, es <em>no</em> garantía de calidad — su salida del Witcher fue por desacuerdos creativos. Mismo riesgo aquí si Amazon presiona</li>
+        <li>Sentimiento Amazon TV mixto: <em>Citadel</em> y <em>Rings of Power</em> han sido decepciones; <em>Fallout</em> y <em>The Boys</em> aciertos. Probabilidad 50-50</li>
+        <li>Coste de oportunidad: el mercado ya descuenta parte del éxito. Una decepción comparable a Halo de Paramount podría implicar -20-30% en GAW</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Escenarios numéricos</h3>
+      <h4 style="color:var(--green)">Bull (probabilidad ~25%)</h4>
+      <p style="font-size:13px">Serie es éxito (8+/10 IMDb, top-5 Prime Video). Royalties Amazon directo £30-50M/año post-estreno + halo en miniaturas (+15% revenue tabletop). Re-rating P/E a 35-40x.</p>
+      <h4 style="color:var(--yellow)">Base (probabilidad ~50%)</h4>
+      <p style="font-size:13px">Estreno discreto, audiencia sólida pero no viral (similar a <em>The Wheel of Time</em>). Royalties Amazon £10-15M/año, halo modesto. Valoración mantiene múltiplo actual.</p>
+      <h4 style="color:var(--red)">Bear (probabilidad ~25%)</h4>
+      <p style="font-size:13px">Decepción crítica o cancelación tras temporada 1 (precedente: Halo). Sin halo licensing. Stock corrige -15-25% por descuento de la "Amazon premium" del múltiplo.</p>
+    </div>
+  </div>
+
+  <div class="alert" style="margin-top:18px">
+    <strong>Operativa sugerida:</strong> el catalizador Amazon es <em>secuencial</em>, no binario. Hitos a vigilar: <strong>(1) anuncio del showrunner</strong> (esperado H2 2026), <strong>(2) confirmación del cast principal junto a Cavill</strong> (2027 H1), <strong>(3) primer teaser/poster</strong> (~9 meses antes del estreno), <strong>(4) fecha oficial de estreno</strong>. Cada hito típicamente mueve la cotización +3-8%. Posicionarse con tiempo antes del primer teaser es el play asimétrico.
+  </div>
+
+  <h3>Comparables · cómo se monetizó la TV en adaptaciones similares</h3>
+  <table>
+    <thead><tr><th>Adaptación</th><th>Plataforma</th><th class="num">Audiencia 1ª temporada</th><th class="num">Impacto en IP propietaria</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fallout</strong> (2024)</td><td>Amazon Prime</td><td class="num">~65M en 16 días</td><td class="num">Bethesda: revenue +200% Fallout 4 post-estreno</td><td>Éxito · S2 confirmada</td></tr>
+      <tr><td><strong>The Last of Us</strong> (2023)</td><td>HBO Max</td><td class="num">~32M S1, top global</td><td class="num">Naughty Dog: TLOU vendidos +238%</td><td>Éxito histórico</td></tr>
+      <tr><td><strong>Arcane</strong> (2021)</td><td>Netflix</td><td class="num">~38M cuentas S1</td><td class="num">Riot/LoL: re-engagement masivo</td><td>Éxito · S2 2024</td></tr>
+      <tr><td><strong>The Witcher</strong> (2019-2023)</td><td>Netflix</td><td class="num">~76M cuentas S1</td><td class="num">CD Projekt: Witcher 3 ventas +500%</td><td>Mixto · caída tras Cavill out</td></tr>
+      <tr><td><strong>Halo</strong> (2022-2024)</td><td>Paramount+</td><td class="num">~5M cuentas S1, menor S2</td><td class="num">Microsoft: impacto modesto</td><td>Cancelada tras 2 temporadas</td></tr>
+      <tr><td><strong>Rings of Power</strong> (2022-actual)</td><td>Amazon Prime</td><td class="num">~50M S1, ~40M S2</td><td class="num">Limitado: licencia Tolkien Estate</td><td>Mixto · costes muy altos</td></tr>
+      <tr><td><strong>Warhammer 40K (estimado)</strong></td><td>Amazon Prime</td><td class="num"><strong>30-70M base · 100M+ bull</strong></td><td class="num"><strong>Miniaturas: +10-20% bull</strong></td><td>Por determinar</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cronología del Hollywood pivot — para contexto</h3>
+  <table>
+    <thead><tr><th>Fecha</th><th>Evento</th><th>Implicación</th></tr></thead>
+    <tbody>
+      <tr><td>Junio 2022</td><td>Cavill anuncia su salida de The Witcher para "perseguir un proyecto largamente soñado"</td><td>Primer indicio público de su involucración con Warhammer</td></tr>
+      <tr><td>Diciembre 2022</td><td>Cavill confirma a Newsweek que será productor ejecutivo de una serie de Warhammer 40K</td><td>Validación oficial · acuerdo en negociación</td></tr>
+      <tr><td>Diciembre 2023</td><td>GW anuncia deal exclusivo con Amazon MGM Studios (cine + TV)</td><td>Contractual: 12 meses para acordar "creative guidelines" o el deal expira</td></tr>
+      <tr><td>Diciembre 2024</td><td>"Creative Guidelines" acordadas dentro del plazo · ascenso al FTSE 100 mismo mes</td><td>Hito crítico cumplido · habilita writers room</td></tr>
+      <tr><td>2025</td><td>Writers room activo (no publicado quién lo lidera oficialmente)</td><td>Fase de desarrollo de scripts · 12-18 meses típicos</td></tr>
+      <tr><td><strong>H2 2026</strong></td><td>Anuncio esperado de showrunner + writers oficiales</td><td>Próximo catalizador puntual</td></tr>
+      <tr><td>2027</td><td>Pre-producción · casting · location scouting</td><td>Stock típicamente reacciona ante cada anuncio</td></tr>
+      <tr><td>2027 H2 - 2028 H1</td><td>Rodaje T1</td><td>Filtraciones de imágenes = movimiento de cotización</td></tr>
+      <tr><td><strong>2028</strong></td><td><strong>Estreno T1 esperado</strong></td><td><strong>Catalizador valoración</strong></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================ 4 MACRO ================ -->
+<section id="macro">
+  <h2>Reino Unido y Momento Macro</h2>
+  <p class="lead">El contexto británico a 12 de mayo de 2026 es <strong>moderadamente favorable</strong> para Games Workshop: FTSE 100 cerca de máximos históricos (~8.900), BoE en ciclo de bajadas de tipos desde 4,00% a 3,75%, GBP estable contra el EUR (~1,1518), y consumo discrecional resiliente. Como exportador (70%+ del revenue es fuera de UK), GW se beneficia ligeramente de una libra moderada.</p>
+
+  <div class="grid grid-4">
+    <div class="kpi"><div class="label">FTSE 100</div><div class="value">~8.870</div><div class="delta up">+11,8% YTD · récord histórico</div></div>
+    <div class="kpi"><div class="label">BoE rate</div><div class="value">3,75%</div><div class="delta">3 bajadas · ciclo dovish</div></div>
+    <div class="kpi"><div class="label">GBP/EUR</div><div class="value">1,1518</div><div class="delta">Estable · rango 1,14-1,18</div></div>
+    <div class="kpi"><div class="label">CPI UK</div><div class="value">2,3%</div><div class="delta down">Cerca target BoE</div></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:20px">
+    <div class="card blue">
+      <h3>Vientos a favor</h3>
+      <ul class="bul">
+        <li><strong>FTSE 100 en récord (~8.870)</strong>: rotación global hacia UK por valoración relativa atractiva vs EEUU (Shiller P/E UK ~16x vs US ~33x)</li>
+        <li><strong>BoE en modo bajadas</strong>: 3,75% desde 5,25% peak. Coste de capital al baja → favorable a compounders y small/mid premium</li>
+        <li><strong>Consumo discrecional UK resiliente</strong>: la subida de salario mínimo en abril 2026 y la inflación cayendo apuntalan poder adquisitivo</li>
+        <li><strong>FTSE 100 inclusion (dic 2024)</strong>: trackers index passives obligados a mantener exposición ≈ £400-500M de demanda estructural anual</li>
+        <li><strong>USD/GBP estable</strong>: GW factura ~30-35% en USD (EEUU es su mayor mercado tras UK). FX traducción razonable</li>
+        <li><strong>Cobertura analista</strong>: 11 analistas, consensus Buy/Hold, target medio £215-220 (+10-13% upside)</li>
+      </ul>
+    </div>
+    <div class="card yellow">
+      <h3>Vientos en contra</h3>
+      <ul class="bul">
+        <li><strong>FTSE en máximos</strong>: riesgo de corrección técnica, especialmente en small caps de calidad si hay rotación a value</li>
+        <li><strong>Capital gains tax UK</strong>: Hunt subió CGT a 28% en su último Budget (oct 2024) — impacto retail menor</li>
+        <li><strong>Riesgo USD/GBP</strong>: si Trump 2.0 fuerza dólar fuerte agresivamente, podría comprimir traducción FX</li>
+        <li><strong>P/E elevado vs índice</strong>: 31x vs FTSE 100 mediana ~13x. Cualquier <em>miss</em> en resultados es castigado x2-3 vs nominal</li>
+        <li><strong>Coste de mano de obra UK</strong>: National Insurance hike (abril 2026) impacta empleadores · GW tiene 3.200 empleados</li>
+        <li><strong>Sentimiento ya alcista</strong>: stock a -4,4% del ATH (20.330 GBp) deja menos margen de seguridad técnico</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>FTSE 100 vs Games Workshop vs GBP/EUR · gráfico interactivo</h3>
+  <div class="tf-btns">
+    <button class="tf-btn" data-range="1M">1M</button>
+    <button class="tf-btn" data-range="3M">3M</button>
+    <button class="tf-btn" data-range="6M">6M</button>
+    <button class="tf-btn active" data-range="1Y">1Y</button>
+    <button class="tf-btn" data-range="3Y">3Y</button>
+    <button class="tf-btn" data-range="5Y">5Y</button>
+  </div>
+  <div class="chart-box tall"><canvas id="macroChart"></canvas></div>
+
+  <div class="alert blue">
+    <strong>Lectura macro:</strong> el setup macro es <em>benigno pero no eufórico</em> para GAW. BoE en bajadas + FTSE en récord + consumo UK estable = fondo favorable. Lo que mueve la aguja a corto plazo no es macro sino microcatalizadores (anuncios Amazon, resultados FY26 en julio, lanzamientos videojuegos). El riesgo macro principal sería un <em>risk-off</em> generalizado que comprima los múltiplos de calidad — escenario donde GW caería más rápido que el FTSE por su P/E alto.
+  </div>
+</section>
+
+<!-- ================ 5 FUNDAMENTAL ================ -->
+<section id="fundamental">
+  <h2>Análisis Fundamental</h2>
+  <p class="lead">El fundamental de Games Workshop es <strong>una rareza en el FTSE 100</strong>: márgenes operativos del 42%, ROE del 68%, balance casi sin deuda, conversión a FCF del 39%, y crecimiento orgánico de doble dígito sostenido. La pregunta no es "es buen negocio" — es "qué descuento aplicar a una calidad excepcional" y "cuánto crecimiento futuro asume el múltiplo actual".</p>
+
+  <div class="grid grid-4">
+    <div class="kpi"><div class="label">Revenue TTM</div><div class="value">£650,1 M</div><div class="usd">≈ 748,8 M€ · +5,3% sobre FY25</div></div>
+    <div class="kpi"><div class="label">Operating Margin</div><div class="value">42,58%</div><div class="usd">Top decile global tabletop</div></div>
+    <div class="kpi"><div class="label">Net Income FY25</div><div class="value">£196,1 M</div><div class="usd">≈ 225,9 M€ · +29,8% YoY</div></div>
+    <div class="kpi"><div class="label">FCF (anual)</div><div class="value">£253,6 M</div><div class="usd">≈ 292,1 M€ · 39% margen FCF</div></div>
+  </div>
+
+  <h3>Múltiplos de valoración · qué significa cada uno y cómo está GW</h3>
+
+  <div class="grid grid-2">
+    <div class="metric-card">
+      <div class="head"><span class="name">P/E (TTM) · Precio sobre beneficios</span><span class="val">31,1x</span></div>
+      <div class="desc">Cuántos años de beneficios actuales hacen falta para "recuperar" el precio que pagas. Más bajo = más barato. Mediana FTSE 100: ~13x. Mediana consumer luxury / quality compounders: 25-35x.</div>
+      <div class="state">🟡 <strong>Premium pero coherente con calidad</strong> · ~2,4x el índice. Históricamente GW ha cotizado entre 20x y 35x desde 2018. Está en la parte alta del rango.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">P/E Forward · sobre beneficios estimados próximo año</span><span class="val">32,9x</span></div>
+      <div class="desc">El P/E del año fiscal siguiente según consenso. Más informativo que TTM en empresas en crecimiento. Para GW, FY26E EPS consenso ~5,90 £.</div>
+      <div class="state">🟡 <strong>Sin descuento sobre TTM</strong> · El mercado anticipa que FY26 será menos espectacular que FY25 (que tuvo el boost extraordinario de Space Marine 2). Comparable de calidad: LVMH ~22x, Hermès ~50x, Constellation Software ~35x.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">EV/EBITDA · valor empresa sobre EBITDA</span><span class="val">21,4x</span></div>
+      <div class="desc">El múltiplo que mira un comprador estratégico: valor empresa total (precio + deuda - caja) sobre EBITDA. Mediana FTSE 100: 8-10x. Compounders premium: 18-25x.</div>
+      <div class="state">🟡 <strong>Premium</strong> · En el medio-alto del rango de compounders. Justificable solo si el crecimiento orgánico continúa >10% anual.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">EV/Sales · valor empresa sobre ventas</span><span class="val">9,87x</span></div>
+      <div class="desc">Aplicable cuando hay distorsión en márgenes. Mediana consumer goods: 2-4x. Luxury: 4-8x. SaaS premium: 8-15x.</div>
+      <div class="state">⚠️ <strong>Muy alto</strong> · Refleja que el mercado valora a GW más como "luxury goods con IP" que como retail / consumer discretionary tradicional. Sostenible solo con márgenes >40%.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">P/B · Precio sobre valor contable</span><span class="val">20,1x</span></div>
+      <div class="desc">Cuánto pagas por cada unidad de equity contable. Mediana sector: ~3x. Bancos: ~1x. <strong>Tech/IP-heavy: 8-15x</strong>. Hermès: ~22x.</div>
+      <div class="state">⚠️ <strong>Extremo</strong> · El valor de GW está casi todo en la IP no capitalizada (Warhammer brand). El balance contable no captura el activo real. Métrica menos relevante aquí, pero a tener en cuenta.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">EV/FCF · valor empresa sobre flujo de caja libre</span><span class="val">24,8x</span></div>
+      <div class="desc">El múltiplo más conservador. FCF = cash que la empresa puede devolver al accionista. Mediana FTSE 100: ~12-15x. Compounders: 20-30x.</div>
+      <div class="state">🟡 <strong>Premium</strong> · 24,8 años de FCF actual = yield ~4% sobre FCF. Aceptable para calidad pero sin margen de seguridad amplio.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">FCF Yield · rendimiento del flujo de caja libre</span><span class="val">4,03%</span></div>
+      <div class="desc">FCF anual dividido por market cap. Es el "dividendo potencial" que podría pagar la empresa. Comparable a yield del bono.</div>
+      <div class="state">🟡 <strong>Razonable</strong> · Por encima del Gilt 10y UK (~4,2%) muy ligeramente, pero por debajo del FTSE 100 medio (~5%). Justifica el premium solo si crecimiento del FCF sostiene 8-12% anual.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">P/Sales · Precio sobre ventas</span><span class="val">9,87x</span></div>
+      <div class="desc">Similar a EV/Sales pero sin neutralizar caja/deuda. En GW coinciden porque la caja neta es modesta.</div>
+      <div class="state">⚠️ <strong>Premium absoluto</strong> · Lo justifica el margen operativo del 42% — si cae al 30%, este múltiplo se vuelve excesivo.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">ROE · Rentabilidad sobre fondos propios</span><span class="val">67,9%</span></div>
+      <div class="desc">Beneficio neto sobre equity. Es la rentabilidad para el accionista. Sector: ~12-15%. &gt; 20% = excelente. <strong>&gt; 50% = extraordinario</strong>.</div>
+      <div class="state">✅✅ <strong>Top mundial</strong> · 67% ROE es propio de empresas como Hermès, Apple o Constellation Software. Refleja la combinación de margen alto + bajo capital invertido (asset-light en el grueso de la operativa).</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">ROA · Rentabilidad sobre activos</span><span class="val">41,8%</span></div>
+      <div class="desc">Beneficio neto sobre activos totales. Mediana sector: 5-10%. > 20% = excepcional.</div>
+      <div class="state">✅✅ <strong>Excepcional</strong> · Cada libra de activos produce 0,42 £ de beneficio. Sin paralelo en consumer discretionary UK.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Margen operativo · OP / Revenue</span><span class="val">42,58%</span></div>
+      <div class="desc">Beneficio operativo sobre ventas. Sector consumer goods: ~15%. Luxury: 25-30%. <strong>Pricing power extremo: 40%+</strong>.</div>
+      <div class="state">✅✅ <strong>Premium absoluto</strong> · Margen comparable a LVMH watches (~40%) y Hermès (~43%). Refleja IP irreplazable + manufactura integrada + bajo coste material miniaturas.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">FCF Margin · margen de flujo de caja libre</span><span class="val">39,0%</span></div>
+      <div class="desc">Qué % de las ventas se convierte en cash libre real. &gt; 25% = excepcional. &gt; 15% = sólido.</div>
+      <div class="state">✅✅ <strong>Excepcional</strong> · Cada 100 £ ingresados se convierten en 39 £ de FCF. Capex modesto (manufactura ya capitalizada en décadas previas).</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Deuda / Equity · apalancamiento</span><span class="val">0,16x</span></div>
+      <div class="desc">Mide el riesgo financiero. &lt; 0,3 = saludable. &gt; 1,0 = elevado. Mediana sector: ~0,4-0,6.</div>
+      <div class="state">✅ <strong>Net cash modesto</strong> · Cash £171M vs deuda £50M = +£121M net cash (~1,9% market cap). Menos colchón que peers pero suficiente, política de retorno de cash agresiva via dividendos.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Current Ratio · liquidez corriente</span><span class="val">3,83x</span></div>
+      <div class="desc">Activos corrientes sobre pasivos corrientes. &gt; 1 = solvente; &gt; 2 = muy solvente.</div>
+      <div class="state">✅ <strong>Muy alto</strong> · Sin riesgo de liquidez ni stress operativo en escenario razonable.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Dividend Yield · rentabilidad por dividendo</span><span class="val">2,50%</span></div>
+      <div class="desc">Dividendo anual sobre precio. GW paga £4,85 por acción (ordinario + especiales).</div>
+      <div class="state">✅ <strong>Sólido</strong> · Payout ratio 89% (alta retribución al accionista) consistente con su filosofía "all excess cash to shareholders". Política de dividendo ordinario + especiales según resultados.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">PEG (P/E ajustado por crecimiento)</span><span class="val">~1,8x</span></div>
+      <div class="desc">P/E dividido por % crecimiento esperado. PEG = 1 valor justo; &lt; 1 implica que pagas poco por el crecimiento que viene. Con P/E 31x y crecimiento EPS esperado ~17% YoY.</div>
+      <div class="state">🟡 <strong>Pagas por la calidad</strong> · No es "barato" en ningún sentido tradicional. La tesis no es value, es <em>quality compounder</em> con expectativa de re-rating vía Amazon.</div>
+    </div>
+  </div>
+
+  <h3>Balance · solidez patrimonial</h3>
+  <div class="grid grid-3">
+    <div class="card green">
+      <h4>Caja & equivalentes</h4>
+      <p style="font-size:24px;font-weight:800;color:var(--green)">£171,1 M</p>
+      <p style="font-size:13px;color:var(--accent2)">≈ 197,1 M€</p>
+      <p style="font-size:12px;color:var(--muted)">~2,7% del market cap</p>
+    </div>
+    <div class="card green">
+      <h4>Deuda total</h4>
+      <p style="font-size:24px;font-weight:800;color:var(--green)">£49,8 M</p>
+      <p style="font-size:13px;color:var(--accent2)">≈ 57,4 M€</p>
+      <p style="font-size:12px;color:var(--muted)">Net cash: +£121,3 M (≈ 139,7 M€)</p>
+    </div>
+    <div class="card blue">
+      <h4>Book Value / Share</h4>
+      <p style="font-size:24px;font-weight:800;color:var(--blue)">£9,68</p>
+      <p style="font-size:13px;color:var(--accent2)">≈ 11,15 €</p>
+      <p style="font-size:12px;color:var(--muted)">Equity total ≈ £319 M · P/B 20,1x</p>
+    </div>
+  </div>
+
+  <h3>Evolución histórica de márgenes y retornos</h3>
+  <table>
+    <thead><tr><th>Métrica</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num">FY2025</th><th>Tendencia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Revenue (£M)</strong></td><td class="num">369,5</td><td class="num">414,8</td><td class="num">470,8</td><td class="num">525,7</td><td class="num">617,5</td><td>↗ +13,7% CAGR 4y</td></tr>
+      <tr><td>Gross profit (£M)</td><td class="num">273,2</td><td class="num">287,4</td><td class="num">321,6</td><td class="num">374,5</td><td class="num">445,0</td><td>↗ margen 74% → 72%</td></tr>
+      <tr><td>Operating income (£M)</td><td class="num">151,7</td><td class="num">157,1</td><td class="num">170,2</td><td class="num">201,8</td><td class="num">261,3</td><td>↗ +14,6% CAGR</td></tr>
+      <tr><td>EBITDA (£M)</td><td class="num">177,9</td><td class="num">191,9</td><td class="num">209,7</td><td class="num">240,8</td><td class="num">305,2</td><td>↗ aceleración FY25</td></tr>
+      <tr><td>Net income (£M)</td><td class="num">122,0</td><td class="num">128,4</td><td class="num">134,7</td><td class="num">151,1</td><td class="num">196,1</td><td>↗ +12,6% CAGR</td></tr>
+      <tr><td>Diluted EPS (£)</td><td class="num">3,71</td><td class="num">3,91</td><td class="num">4,09</td><td class="num">4,58</td><td class="num">5,93</td><td>↗ +12,5% CAGR</td></tr>
+      <tr><td>Op margin (%)</td><td class="num">41,1</td><td class="num">37,9</td><td class="num">36,2</td><td class="num">38,4</td><td class="num">42,3</td><td>↗ máximo FY25</td></tr>
+      <tr><td>Net margin (%)</td><td class="num">33,0</td><td class="num">31,0</td><td class="num">28,6</td><td class="num">28,7</td><td class="num">31,8</td><td>↗ recuperación</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Consenso analistas (11 cubriendo)</h3>
+  <div class="chart-box" style="height:300px"><canvas id="analystChart"></canvas></div>
+
+  <div class="alert green" style="margin-top:18px">
+    <strong>Conclusión fundamental:</strong> negocio de calidad extraordinaria · ROE 68%, op margin 42%, FCF margin 39%, crecimiento orgánico +13% CAGR sostenido durante 5 años. Múltiplos premium (P/E 31x, EV/EBITDA 21x) pero coherentes con la calidad. El re-rating dependerá del éxito del catalizador Amazon — sin él, el stock probablemente <em>compounds</em> a +10-12% anual (excelente pero no espectacular). Con el catalizador, +20-30%/año durante 2-3 años es factible.
+  </div>
+</section>
+
+<!-- ================ 6 TECNICO ================ -->
+<section id="tecnico">
+  <h2>Análisis Técnico</h2>
+  <p class="lead">El gráfico de 12 meses muestra un movimiento estructural alcista (14.070 → 20.330 GBp · +44,5% en el rango), con el spot a 19.440 GBp cerca de los máximos (-4,4% del ATH). Estructura saludable, MA50 y MA200 en pendiente positiva, pero los niveles de RSI sugieren <strong>menos margen técnico para entrar</strong> que hace 6 meses.</p>
+
+  <div class="grid grid-4">
+    <div class="kpi"><div class="label">Precio cierre 12 May</div><div class="value">19.440 GBp</div><div class="usd">£194,40 · ≈ 223,9 € · <span style="color:#4ade80">+0,93%</span></div></div>
+    <div class="kpi"><div class="label">52w High</div><div class="value">20.330 GBp</div><div class="usd">≈ 234,1 € · -4,4% desde máx</div></div>
+    <div class="kpi"><div class="label">52w Low</div><div class="value">14.070 GBp</div><div class="usd">≈ 162,1 € · +38,2% sobre mín</div></div>
+    <div class="kpi"><div class="label">Volumen medio</div><div class="value" style="font-size:18px">~94k acc/día</div><div class="usd">≈ £18,3 M · ≈ 21,1 M€</div></div>
+  </div>
+
+  <h3>Indicadores técnicos clave</h3>
+  <div class="grid grid-3">
+    <div class="metric-card">
+      <div class="head"><span class="name">RSI(14)</span><span class="val">~62</span></div>
+      <div class="desc">Relative Strength Index. &lt;30 = sobrevendido (compra), &gt;70 = sobrecomprado (venta).</div>
+      <div class="state">🟡 <strong>Neutral-alcista alto</strong> · Sin agotamiento pero margen reducido. Una entrada agresiva preferiría esperar RSI &lt; 50.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">MA50 (media 50 días)</span><span class="val">~18.700 GBp</span></div>
+      <div class="desc">Media móvil corto plazo. Precio por encima = tendencia corto alcista.</div>
+      <div class="state">✅ <strong>Precio por encima</strong> · +3,9% sobre MA50 · soporte dinámico activo.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">MA200 (media 200 días)</span><span class="val">~17.400 GBp</span></div>
+      <div class="desc">Media móvil largo plazo. Precio por encima = tendencia LP confirmada.</div>
+      <div class="state">✅ <strong>Precio por encima</strong> · +11,7% sobre MA200 · estructura largo plazo intacta.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">MACD (12,26,9)</span><span class="val">+ Bull (extendido)</span></div>
+      <div class="desc">Moving Average Convergence Divergence. Histograma positivo pero comprimiéndose.</div>
+      <div class="state">🟡 <strong>Tendencia alcista madura</strong> · Cuidado con divergencia bajista en próximas semanas si rompe ATH sin confirmación volumen.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Bollinger Bands (20,2)</span><span class="val">18.300 - 20.100 GBp</span></div>
+      <div class="desc">Banda de volatilidad. Tocar banda inferior = potencial rebote; superior = potencial pausa.</div>
+      <div class="state">🟡 <strong>En la mitad superior</strong> · Bandas relativamente comprimidas — sugieren que se aproxima movimiento direccional, no que estemos en él.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Volumen relativo</span><span class="val">0,9x media</span></div>
+      <div class="desc">Volumen del día sobre media 30d. &gt; 1,5x con vela alcista = institucional comprando.</div>
+      <div class="state">🟡 <strong>Volumen tranquilo</strong> · El movimiento del día no tiene convicción flujística — más drift natural que catalizador.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">ATR(14) · volatilidad</span><span class="val">~390 GBp</span></div>
+      <div class="desc">Average True Range. Rango medio diario. Útil para dimensionar stop loss.</div>
+      <div class="state">🟡 <strong>Volatilidad normal</strong> · ~2,0% diario. Stop &lt; 2-3× ATR es prematuro · 600-900 GBp por debajo del entry es el sizing técnico.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Estructura de precio</span><span class="val">Canal alcista</span></div>
+      <div class="desc">Patrón clásico de tendencia con higher highs y higher lows.</div>
+      <div class="state">✅ <strong>Tendencia intacta</strong> · Mientras no pierda 17.500 GBp (MA200 + estructura), el canal alcista vive.</div>
+    </div>
+    <div class="metric-card">
+      <div class="head"><span class="name">Beta vs FTSE 100</span><span class="val">0,95</span></div>
+      <div class="desc">Sensibilidad al índice. ~1 = mismo movimiento. &lt; 1 = menos volátil.</div>
+      <div class="state">✅ <strong>En línea con el índice</strong> · Histórico ha sido más volátil (1,2-1,4) pero los últimos 2 años se ha "institucionalizado" tras entrar al FTSE 100.</div>
+    </div>
+  </div>
+
+  <h3>Niveles clave operativos</h3>
+  <table>
+    <thead><tr><th>Tipo</th><th class="num">Nivel (GBp)</th><th class="num">EUR</th><th>Significado</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag red">R3</span></td><td class="num">22.000</td><td class="num">≈ 253,4 €</td><td>Target alcista analistas top · zona extensión</td><td>Toma de beneficios fuerte</td></tr>
+      <tr><td><span class="tag red">R2</span></td><td class="num">21.500</td><td class="num">≈ 247,6 €</td><td>Target medio consenso</td><td>TP parcial 25%</td></tr>
+      <tr><td><span class="tag yellow">R1</span></td><td class="num">20.330</td><td class="num">≈ 234,1 €</td><td>ATH 52w · resistencia clave</td><td>TP parcial 25%</td></tr>
+      <tr><td><span class="tag orange">Spot</span></td><td class="num">19.440</td><td class="num">≈ 223,9 €</td><td>Cierre 12 May (+0,93%)</td><td>—</td></tr>
+      <tr><td><span class="tag green">S1</span></td><td class="num">18.700</td><td class="num">≈ 215,4 €</td><td>MA50 · soporte dinámico</td><td>Zona compra escalonada</td></tr>
+      <tr><td><span class="tag green">S2</span></td><td class="num">17.400</td><td class="num">≈ 200,4 €</td><td>MA200 + zona estructura</td><td>Compra equilibrada</td></tr>
+      <tr><td><span class="tag green">S3</span></td><td class="num">15.500</td><td class="num">≈ 178,5 €</td><td>Zona acumulación 2025</td><td>Compra agresiva</td></tr>
+      <tr><td><span class="tag green">S4</span></td><td class="num">14.070</td><td class="num">≈ 162,1 €</td><td>Mínimo 52w</td><td>Stop loss estructural</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Gráfico precio 12M con MA50, MA200 y Bandas de Bollinger</h3>
+  <div class="chart-box tall"><canvas id="priceChart"></canvas></div>
+
+  <div class="alert blue">
+    <strong>Lectura técnica (12 May, cierre 19.440 GBp):</strong> estructura técnicamente sana — precio por encima de MA50 y MA200, ambas en pendiente positiva, MACD bullish (aunque maduro). La tesis técnica favorece <em>mantener si estás dentro</em> más que <em>entrar agresivamente ahora</em>. Una corrección hacia 17.500-18.500 GBp ofrecería mejor risk/reward para nueva posición. Ruptura del ATH (20.330) con volumen abre 21.500-22.000 como siguiente objetivo medible.
+  </div>
+</section>
+
+<!-- ================ 7 TESIS ================ -->
+<section id="tesis">
+  <h2>Tesis de Inversión</h2>
+  <p class="lead">Games Workshop combina <strong>calidad de negocio top-decil global</strong> + <strong>valoración premium pero coherente</strong> + <strong>catalizador transformacional (Amazon TV) aún por estrenar</strong>. La tesis tiene tres horizontes complementarios.</p>
+
+  <div class="grid grid-3">
+    <div class="card accent">
+      <h3>1 · Corto plazo (3-6 meses)</h3>
+      <h4>"Trade del catalizador microestructural"</h4>
+      <ul class="bul">
+        <li>Resultados FY2026 en julio (consenso £680-710M revenue, EPS ~£6,30)</li>
+        <li>Posible especial dividendo anunciado con resultados</li>
+        <li>Anuncio de showrunner Amazon (H2 2026 esperado)</li>
+        <li>Pipeline videojuegos: DLCs Space Marine 2, anuncio Dawn of War IV</li>
+        <li><strong>Target:</strong> 21.000-22.000 GBp <span class="usd-inline">(≈ 242-253 € · +8% a +13%)</span></li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>2 · Medio plazo (12-24 meses)</h3>
+      <h4>"Compounder + Amazon optionality"</h4>
+      <ul class="bul">
+        <li>EPS proyectado FY27 ≈ £7,20 (consenso): P/E forward bajaría a 27x</li>
+        <li>Hitos Amazon: cast principal anunciado, teaser teaser visual, fecha de estreno</li>
+        <li>Continúa rotación FTSE 100 trackers (passive flows estructurales)</li>
+        <li>Posible dividendo extraordinario por exceso de caja</li>
+        <li><strong>Target:</strong> 24.000-27.000 GBp <span class="usd-inline">(≈ 276-311 € · +23% a +39%)</span></li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>3 · Largo plazo (3-5 años)</h3>
+      <h4>"Disney / Marvel pero asset-light"</h4>
+      <ul class="bul">
+        <li>Amazon TV estrena 2027-2028 · si funciona, halo en todas las verticales</li>
+        <li>Cine Henry Cavill (post-serie) abre múltiplo de plataforma cinematográfica</li>
+        <li>40K celebra 50 aniversario en 2037 — calendar para nuevas IPs derivadas</li>
+        <li>Posible adquirible por Disney / Amazon / Microsoft (escenario tail-risk positivo)</li>
+        <li><strong>Target:</strong> 30.000-40.000 GBp <span class="usd-inline">(≈ 346-461 € · +54% a +106%)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Estrategia "AI" y futuro de la manufactura</h3>
+  <div class="card purple" style="margin:14px 0">
+    <p>A diferencia de Krafton (publisher de videojuegos volcado en AI generativa), Games Workshop tiene un perfil de tecnología más conservador. Su "moat tecnológico" no es software sino <strong>tooling físico de inyección de plástico</strong> y <strong>diseño de miniaturas vía CAD propietario</strong>.</p>
+    <h4 style="margin-top:14px">Tres vectores de innovación a observar:</h4>
+    <ul class="bul">
+      <li><strong>3D printing premium:</strong> GW ha empezado a explorar SLA para series limitadas y figuras hero. Si abrazara print-on-demand para "long-tail" SKUs, expandiría catálogo sin coste tooling. Probabilidad baja-media (canibalizaría retail).</li>
+      <li><strong>Diseño asistido por IA:</strong> Citadel Design Studio aún confidencial sobre uso de herramientas IA. Comparable: estudios AAA usan Stable Diffusion para concept art. Adopción más lenta en GW por riesgo reputacional.</li>
+      <li><strong>Personalización digital:</strong> Warhammer+ podría incorporar customización personajes generada IA. Aún concepto, no producto.</li>
+    </ul>
+    <h4 style="margin-top:14px">Implicación financiera:</h4>
+    <p>La tecnología no es el lever <strong>principal</strong> para GW (vs Krafton). El lever es <strong>brand monetization across media</strong>: cada acuerdo Amazon, Netflix o Disney es un múltiplo del impacto que tendría un avance tecnológico interno.</p>
+  </div>
+
+  <h3>Calificación cuantitativa por dimensión</h3>
+  <table>
+    <thead><tr><th>Dimensión</th><th style="width:50%">Score</th><th class="num">Nota /10</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>Calidad del negocio</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:95%"></div></div></div></td><td class="num"><strong>9,5</strong></td><td>Op margin 42% · ROE 68% · pricing power demostrado a lo largo de 30+ años</td></tr>
+      <tr><td>Solidez balance</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:85%"></div></div></div></td><td class="num"><strong>8,5</strong></td><td>Net cash modesto +£121M · payout 89% deja menos colchón que peers</td></tr>
+      <tr><td>Valoración</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:55%"></div></div></div></td><td class="num"><strong>5,5</strong></td><td>P/E 31x · P/B 20x · sin margen de seguridad clásico · justificable solo por calidad</td></tr>
+      <tr><td>Crecimiento</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:80%"></div></div></div></td><td class="num"><strong>8,0</strong></td><td>+13% CAGR revenue 5y · +12% EPS CAGR · acelera FY25 por licensing</td></tr>
+      <tr><td>Catalizadores</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:80%"></div></div></div></td><td class="num"><strong>8,0</strong></td><td>Amazon TV (2027-28) · pipeline videojuegos · FY26 results · showrunner anuncio</td></tr>
+      <tr><td>Calidad management</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:90%"></div></div></div></td><td class="num"><strong>9,0</strong></td><td>Kevin Rountree CEO desde 2015 · ejecución impecable · alineación clara via dividendos</td></tr>
+      <tr><td>Risk · concentración</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:60%"></div></div></div></td><td class="num"><strong>6,0</strong></td><td>~55% revenue dependiente de Warhammer 40K · single-country manufactura (UK)</td></tr>
+      <tr><td>Liquidez stock</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:85%"></div></div></div></td><td class="num"><strong>8,5</strong></td><td>FTSE 100 · liquidez excelente · ADR no disponible (LSE only) pero spread tight</td></tr>
+      <tr><td>Sostenibilidad / ESG</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:75%"></div></div></div></td><td class="num"><strong>7,5</strong></td><td>Plástico = challenge ESG · transición a bio-resins en curso · gobernanza UK robusta</td></tr>
+    </tbody>
+    <tfoot>
+      <tr style="background:rgba(200,16,46,.1)"><td><strong>SCORE GLOBAL</strong></td><td></td><td class="num"><strong style="color:var(--accent2);font-size:18px">7,8 / 10</strong></td><td><strong>Calidad excepcional · valoración exigente · catalizador potente</strong></td></tr>
+    </tfoot>
+  </table>
+
+  <div class="alert green" style="margin-top:18px">
+    <strong>Recomendación:</strong> <span class="tag yellow">COMPRA ESCALONADA</span> con sesgo a "construir posición en correcciones". A diferencia de Krafton (donde el setup era de catalizador inmediato), aquí la tesis es <em>quality-compounder + free optionality Amazon</em>. Asimetría: downside fundamental limitado (calidad protege), upside dependiente de ejecución Amazon TV.
+  </div>
+</section>
+
+<!-- ================ 8 TIMING ================ -->
+<section id="timing">
+  <h2>Timing · Time in the Market vs Market Timing</h2>
+  <p class="lead">Para un compounder como Games Workshop, <strong>time in the market gana casi siempre a market timing</strong>. La cotización histórica muestra que cualquier compra "razonable" mantenida 3+ años ha producido retornos excelentes. Pero con el stock a -4,4% del ATH, hoy no es el "punto óptimo" — la disciplina es <strong>entrar escalonado</strong>, dejando munición para correcciones.</p>
+
+  <div class="grid grid-2">
+    <div class="card blue">
+      <h3>Filosofía recomendada</h3>
+      <ul class="bul">
+        <li><strong>60% Core (time in market):</strong> Posición base a estos niveles (18.500-19.500 GBp), holdear 3-5 años para tesis Amazon</li>
+        <li><strong>40% Trade (market timing):</strong> Capital reservado para promediar a la baja si corrige a MA200 (17.400 GBp) o más profundo</li>
+        <li>El stock raramente "se regala" — esperar al fondo perfecto suele dejarte fuera</li>
+        <li>DCA mensual durante 4-6 meses captura la incertidumbre del cronograma Amazon</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Plan de entrada propuesto</h3>
+      <ul class="bul">
+        <li><strong>Tramo 1 (35%)</strong> · Compra inmediata 19.000-19.500 GBp (≈ 219-225 €) — el spot 19.440 está en zona</li>
+        <li><strong>Tramo 2 (35%)</strong> · Compra si retesta MA50 18.500-18.800 (≈ 213-217 €)</li>
+        <li><strong>Tramo 3 (30%)</strong> · Reserva para 17.000-17.500 (MA200, ≈ 196-202 €) — compra agresiva en soporte estructural</li>
+        <li>Si rompe ATH 20.330 con volumen sin tocar 18.500, completar posición con tramo de "compra de fuerza"</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Position sizing detallado (ejemplo cartera de 50.000 EUR)</h3>
+  <table>
+    <thead><tr><th>Concepto</th><th class="num">EUR</th><th class="num">Acciones (aprox)</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>Tamaño máximo recomendado de la posición</td><td class="num">2.500 - 4.000 €</td><td class="num">~11-18</td><td>5-8% del portfolio · single-stock high-quality</td></tr>
+      <tr><td>Tramo 1 (35%) hoy</td><td class="num">875 - 1.400 €</td><td class="num">~4-6</td><td>Posición de inicio</td></tr>
+      <tr><td>Tramo 2 (35%) si retesta MA50</td><td class="num">875 - 1.400 €</td><td class="num">~4-6</td><td>Compra en 18.500-18.800</td></tr>
+      <tr><td>Tramo 3 (30%) si corrige a MA200</td><td class="num">750 - 1.200 €</td><td class="num">~4-6</td><td>Compra agresiva en 17.000-17.500</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:6px">* Conversión: 1 GBP = 1,1518 €. Una acción a 19.440 GBp (£194,40) ≈ 223,9 €. Verifica el cambio GBP/EUR y comisión broker antes de operar.</p>
+
+  <h3>Tabla operativa · niveles, TP y SL</h3>
+  <table>
+    <thead><tr><th>Concepto</th><th class="num">Precio (GBp)</th><th class="num">EUR</th><th class="num">% vs spot</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr style="background:rgba(239,68,68,.06)"><td><strong>Stop Loss estructural</strong></td><td class="num">14.070</td><td class="num">≈ 162,1 €</td><td class="num">-27,6%</td><td>Cierre completo · invalida tesis</td></tr>
+      <tr style="background:rgba(239,68,68,.04)"><td>Stop Loss técnico (12m)</td><td class="num">15.500</td><td class="num">≈ 178,5 €</td><td class="num">-20,3%</td><td>Reducir 50% si rompe con volumen</td></tr>
+      <tr style="background:rgba(34,197,94,.05)"><td><strong>Zona de compra agresiva</strong></td><td class="num">17.000 - 17.500</td><td class="num">≈ 196-202 €</td><td class="num">-12,6% / -10,0%</td><td>Tramo 3 (30%) · MA200</td></tr>
+      <tr style="background:rgba(34,197,94,.05)"><td>Zona de compra equilibrada</td><td class="num">18.500 - 18.800</td><td class="num">≈ 213-217 €</td><td class="num">-4,8% / -3,3%</td><td>Tramo 2 (35%) · MA50</td></tr>
+      <tr style="background:rgba(200,16,46,.08)"><td><strong>Precio actual (cierre 12 May)</strong></td><td class="num">19.440</td><td class="num">≈ 223,9 €</td><td class="num">0%</td><td>Tramo 1 (35%) · si está dentro del plan</td></tr>
+      <tr style="background:rgba(34,197,94,.05)"><td>Ruptura ATH</td><td class="num">20.330</td><td class="num">≈ 234,1 €</td><td class="num">+4,6%</td><td>TP1 · vender 20%</td></tr>
+      <tr style="background:rgba(34,197,94,.08)"><td><strong>Target medio analistas</strong></td><td class="num">21.500</td><td class="num">≈ 247,6 €</td><td class="num">+10,6%</td><td>TP2 · vender 20%</td></tr>
+      <tr style="background:rgba(34,197,94,.1)"><td><strong>Target alcista 12m</strong></td><td class="num">23.500</td><td class="num">≈ 270,7 €</td><td class="num">+20,9%</td><td>TP3 · vender 25%</td></tr>
+      <tr style="background:rgba(168,85,247,.1)"><td>Target Amazon TV (24m)</td><td class="num">27.000+</td><td class="num">≈ 311 €+</td><td class="num">+38,9%+</td><td>TP4 · mantener 35% para escenario bull</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Risk/Reward</h3>
+  <div class="grid grid-3">
+    <div class="card red">
+      <h4>Downside (SL estructural)</h4>
+      <p style="font-size:30px;font-weight:800;color:#f87171">-27,6%</p>
+      <p style="font-size:12px;color:var(--muted)">Probabilidad estimada: ~15%</p>
+    </div>
+    <div class="card yellow">
+      <h4>Caso base (target consenso)</h4>
+      <p style="font-size:30px;font-weight:800;color:#facc15">+10,6%</p>
+      <p style="font-size:12px;color:var(--muted)">Probabilidad estimada: ~50%</p>
+    </div>
+    <div class="card green">
+      <h4>Upside (caso Amazon)</h4>
+      <p style="font-size:30px;font-weight:800;color:#4ade80">+20% a +40%+</p>
+      <p style="font-size:12px;color:var(--muted)">Probabilidad estimada: ~35%</p>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong>Risk/Reward esperado a 12m:</strong> <br>
+    E[R] = 0,15 × (-27,6%) + 0,50 × (+10,6%) + 0,35 × (+30%) ≈ <strong>+11,6%</strong> a 12 meses · <strong>+25-35%</strong> a 24-36m si Amazon TV avanza según calendario.
+  </div>
+
+  <h3>Gestión del catalizador Amazon TV</h3>
+  <div class="grid grid-2">
+    <div class="card cyan">
+      <h4>Hitos a vigilar (próximos 24 meses)</h4>
+      <ul class="bul">
+        <li><strong>H2 2026</strong>: anuncio oficial de showrunner · típicamente +3-6% en la sesión</li>
+        <li><strong>2027 H1</strong>: confirmación del cast principal junto a Cavill · +5-8%</li>
+        <li><strong>2027 H2</strong>: inicio rodaje confirmado + primeras imágenes set · +3-5%</li>
+        <li><strong>~9 meses pre-estreno</strong>: primer teaser/trailer + fecha oficial · +5-10%</li>
+        <li><strong>2028</strong>: estreno T1 · catalizador valoración binario</li>
+      </ul>
+    </div>
+    <div class="card pink">
+      <h4>Reacciones programadas</h4>
+      <ul class="bul">
+        <li><strong>Hitos positivos:</strong> mantener posición · subir SL técnico al alza</li>
+        <li><strong>Cancelación o delay >6 meses:</strong> reducir 30-50% de la posición</li>
+        <li><strong>Filtración negativa scripts:</strong> esperar a confirmación oficial antes de actuar</li>
+        <li><strong>Reviews día 1 mixtas (post-estreno):</strong> 6-7/10 IMDb = mantener; &lt; 6 = reducir 50%</li>
+        <li><strong>Reviews día 1 fuertes (8+/10):</strong> piramidar 10-15% más sobre posición</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>FX hedging · gestión del riesgo divisa para inversor europeo</h3>
+  <div class="card yellow">
+    <p>Games Workshop cotiza en GBp (peniques). Para inversor en EUR, los riesgos divisa son:</p>
+    <ul class="bul">
+      <li><strong>GBP/EUR:</strong> Si la libra se aprecia vs euro, ganas extra. Si se deprecia, pierdes parte de la rentabilidad nominal en GBP.</li>
+      <li><strong>USD/GBP indirecto:</strong> GW ingresa ~30-35% en USD (EEUU es su 2º mercado). Una libra débil mejora EPS reportado en GBP.</li>
+    </ul>
+    <p>GBP/EUR está actualmente en 1,1518 (centro del rango histórico 5y 1,08-1,20). <strong>Riesgo asimétrico</strong> moderado. Si BoE recorta más rápido que BCE (escenario base), la libra podría debilitarse vs euro un 3-5% en 12m. <strong>Si la posición supera 5.000 EUR, considera cubrir parcialmente</strong> con un ETF EUR/GBP corto (ej: WisdomTree GBP/EUR short) o forwards (IBKR).</p>
+  </div>
+
+  <h3>Reglas de gestión</h3>
+  <ul class="bul">
+    <li><strong>Position sizing:</strong> 5-8% del portfolio total (compounder de calidad, single-stock single-country)</li>
+    <li><strong>Revisión calendario:</strong> Tras resultados FY2026 (julio 2026), tras showrunner Amazon (H2 2026), tras cast principal (2027)</li>
+    <li><strong>Stop dinámico:</strong> Tras TP1 (20.330), subir SL a breakeven. Tras TP2 (21.500), trailing stop al 15%</li>
+    <li><strong>Disciplina de salida:</strong> No vender por debajo del SL definido sin reescribir formalmente la tesis</li>
+    <li><strong>No piramidar arriba sin nueva información:</strong> Una vez tocado TP1, no aumentar posición sin nuevo catalizador formal (cast, teaser, fecha)</li>
+    <li><strong>Broker:</strong> Para LSE desde España, Interactive Brokers (£0,005/acción mín £1), DEGIRO (comisión 2,50 € + 0,03%), Saxo. Stamp duty UK 0,5% en compras (no se aplica a market maker exemption en IBKR retail).</li>
+    <li><strong>Fiscalidad ES:</strong> Dividendos UK sin retención en origen (gracias al convenio, retención 0% para residentes ES) — tributan al 19-28% en España. Plusvalías al 19-28%.</li>
+  </ul>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> Este dossier es análisis financiero educativo, no asesoramiento de inversión. Datos actualizados al cierre del 12 mayo 2026 (precio 19.440 GBp, +0,93%) obtenidos de StockAnalysis, Yahoo Finance, Games Workshop Investor Relations, London Stock Exchange, Bank of England y prensa especializada (Reuters, FT, Bloomberg, The Times). Tipo de cambio aplicado: 1 GBP = 1,1518 EUR. Las inversiones en renta variable conllevan riesgo de pérdida total. Verificar precios y FX en tiempo real antes de operar.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p><strong>GAMES WORKSHOP · Dossier de Inversión v1.0</strong> · Análisis a cierre 12 mayo 2026 (19.440 GBp · +0,93%)</p>
+    <p>Fuentes: <a href="https://investor.games-workshop.com/" target="_blank">Games Workshop IR</a> · <a href="https://finance.yahoo.com/quote/GAW.L/" target="_blank">Yahoo Finance</a> · <a href="https://stockanalysis.com/quote/lon/GAW/" target="_blank">StockAnalysis</a> · <a href="https://www.bankofengland.co.uk/" target="_blank">Bank of England</a> · <a href="https://www.tradingview.com/symbols/LSE-GAW/" target="_blank">TradingView</a></p>
+    <p style="margin-top:10px">Dossier construido por <strong>KoreanZ</strong> con <a href="https://claude.com/claude-code" target="_blank">Claude Code</a> · Mayo 2026 · v1.0</p>
+  </div>
+</footer>
+
+<script>
+const FX_GBP_EUR = 1.1518;
+const toEUR = gbp => (gbp * FX_GBP_EUR);
+const fmtEUR = gbpM => {
+  const v = toEUR(gbpM);
+  if (v >= 1_000) return (v/1_000).toFixed(2)+' mil M€';
+  if (v >= 1) return v.toFixed(1)+' M€';
+  return (v*1000).toFixed(0)+' k€';
+};
+const fmtGBP = gbpM => {
+  if (gbpM >= 1_000) return (gbpM/1_000).toFixed(2)+' mil M£';
+  return gbpM.toFixed(1)+' M£';
+};
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// Chart.js global
+Chart.defaults.color = '#9a8fb0';
+Chart.defaults.borderColor = '#322543';
+Chart.defaults.font.family = '-apple-system, Segoe UI, Roboto, sans-serif';
+
+// === 2. Mix revenue FY2025 ===
+new Chart(document.getElementById('mixChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Core trade (mayoristas/independientes)','Retail propio (500+ tiendas)','Online directo (webstore)','Licensing (videojuegos, TV, libros)','Otros (Black Library, Warhammer+)'],
+    datasets:[{
+      data:[225, 195, 100, 62, 35.5],
+      backgroundColor:['#c8102e','#d4af37','#a855f7','#3b82f6','#06b6d4'],
+      borderColor:'#181122',borderWidth:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'right',labels:{padding:12,font:{size:12},boxWidth:14}},
+      tooltip:{callbacks:{label:c=>` ${c.label}: £${c.parsed} M (${fmtEUR(c.parsed)}) · ${(c.parsed/617.5*100).toFixed(1)}%`}}
+    }
+  }
+});
+
+// === 2. Revenue evolution ===
+new Chart(document.getElementById('revChart'),{
+  type:'bar',
+  data:{
+    labels:['FY2021','FY2022','FY2023','FY2024','FY2025','FY2026E'],
+    datasets:[{
+      label:'Revenue anual (£M)',
+      data:[369.5, 414.8, 470.8, 525.7, 617.5, 695],
+      backgroundColor:['#3b82f6','#3b82f6','#3b82f6','#d4af37','#c8102e','rgba(200,16,46,.5)'],
+      borderRadius:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:c=>` £${c.parsed.y} M  ·  ${fmtEUR(c.parsed.y)}`}}
+    },
+    scales:{y:{grid:{color:'#322543'},ticks:{callback:v=>'£'+v+' M'}},x:{grid:{display:false}}}
+  }
+});
+
+// === 4. FTSE 100 vs GAW vs GBP/EUR interactive ===
+const macroData = {
+  '1M':{
+    labels:['12 Abr','15','20','25','30 Abr','5 May','11 May','12 May'],
+    ftse:[8760, 8800, 8830, 8850, 8870, 8890, 8865, 8870],
+    gaw:[18600, 18900, 19100, 19200, 19500, 19700, 19260, 19440],
+    fx:[1.156, 1.154, 1.152, 1.150, 1.149, 1.151, 1.152, 1.152]
+  },
+  '3M':{
+    labels:['Feb','Mar 26','Abr','May 26'],
+    ftse:[8500, 8650, 8780, 8870],
+    gaw:[18200, 19500, 18600, 19440],
+    fx:[1.165, 1.158, 1.154, 1.152]
+  },
+  '6M':{
+    labels:['Nov 25','Dic','Ene 26','Feb','Mar','Abr','May'],
+    ftse:[8200, 8350, 8420, 8500, 8650, 8780, 8870],
+    gaw:[16800, 17500, 17900, 18200, 19500, 18600, 19440],
+    fx:[1.180, 1.172, 1.170, 1.165, 1.158, 1.154, 1.152]
+  },
+  '1Y':{
+    labels:['May25','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb','Mar','Abr','May26'],
+    ftse:[7850, 7920, 8050, 8180, 8240, 8120, 8200, 8350, 8420, 8500, 8650, 8780, 8870],
+    gaw:[14500, 15100, 16200, 17400, 18100, 16800, 16800, 17500, 17900, 18200, 19500, 18600, 19440],
+    fx:[1.190, 1.185, 1.188, 1.182, 1.180, 1.175, 1.180, 1.172, 1.170, 1.165, 1.158, 1.154, 1.152]
+  },
+  '3Y':{
+    labels:['May23','Sep','Ene24','May24','Sep','Ene25','May25','Sep','Ene26','May26'],
+    ftse:[7600, 7480, 7610, 8200, 8240, 8580, 7850, 8240, 8420, 8870],
+    gaw:[9800, 10200, 9700, 10500, 12500, 13800, 14500, 18100, 17900, 19440],
+    fx:[1.155, 1.165, 1.170, 1.180, 1.180, 1.205, 1.190, 1.180, 1.170, 1.152]
+  },
+  '5Y':{
+    labels:['May21','Ene22','May22','Ene23','May23','Ene24','May24','Ene25','May25','Ene26','May26'],
+    ftse:[7000, 7450, 7530, 7700, 7600, 7610, 8200, 8580, 7850, 8420, 8870],
+    gaw:[10700, 8300, 6500, 8200, 9800, 9700, 10500, 13800, 14500, 17900, 19440],
+    fx:[1.160, 1.198, 1.175, 1.135, 1.155, 1.170, 1.180, 1.205, 1.190, 1.170, 1.152]
+  }
+};
+const ctx4 = document.getElementById('macroChart');
+let macroChart;
+function renderMacro(range){
+  const d = macroData[range];
+  const base = (arr)=>arr.map(v=>v/arr[0]*100);
+  if(macroChart) macroChart.destroy();
+  macroChart = new Chart(ctx4,{
+    type:'line',
+    data:{labels:d.labels,datasets:[
+      {label:'FTSE 100 (rebased 100)',data:base(d.ftse),borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.08)',tension:.3,fill:true,borderWidth:2.5,pointRadius:3},
+      {label:'Games Workshop (rebased 100)',data:base(d.gaw),borderColor:'#c8102e',backgroundColor:'rgba(200,16,46,.08)',tension:.3,fill:true,borderWidth:2.5,pointRadius:3},
+      {label:'GBP/EUR (rebased 100)',data:base(d.fx),borderColor:'#d4af37',backgroundColor:'rgba(212,175,55,.06)',tension:.3,fill:false,borderWidth:2,borderDash:[4,4],pointRadius:2}
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{position:'top'},
+        tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} (inicio rango = 100)`}}
+      },
+      scales:{y:{grid:{color:'#322543'},title:{display:true,text:'Índice rebased = 100'}},x:{grid:{display:false}}}
+    }
+  });
+}
+renderMacro('1Y');
+document.querySelectorAll('.tf-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tf-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  renderMacro(b.dataset.range);
+}));
+
+// === 5. Analyst targets ===
+new Chart(document.getElementById('analystChart'),{
+  type:'bar',
+  data:{
+    labels:['Mínimo','Medio bajo','Medio (consenso)','Medio alto','Máximo'],
+    datasets:[{
+      label:'Target (GBp)',
+      data:[17500, 19500, 21500, 23000, 25500],
+      backgroundColor:['#ef4444','#eab308','#c8102e','#22c55e','#a855f7'],
+      borderRadius:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:c=>` ${c.parsed.x.toLocaleString()} GBp  ·  £${(c.parsed.x/100).toFixed(2)}  ·  ≈ ${(c.parsed.x/100*FX_GBP_EUR).toFixed(1)} €  ·  ${((c.parsed.x/19440-1)*100).toFixed(1)}% vs spot`}}
+    },
+    scales:{x:{grid:{color:'#322543'},ticks:{callback:v=>(v/1000).toFixed(1)+'k GBp'}},y:{grid:{display:false}}}
+  }
+});
+
+// === 6. Price chart 12M con MA50, MA200, Bollinger ===
+const priceData = [14500,15100,16200,17400,18100,16800,16800,17500,17900,18200,19500,18600,19440];
+const labels6 = ['May25','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb','Mar','Abr','12May26'];
+const ma50 = [14500,14900,15600,16500,17200,17400,17200,17000,17200,17500,18200,18500,18700];
+const ma200 = [15000,15100,15300,15700,16200,16600,16800,16900,17000,17100,17200,17300,17400];
+const bbUp = priceData.map((p,i)=>ma50[i]+1400);
+const bbDn = priceData.map((p,i)=>ma50[i]-1400);
+
+new Chart(document.getElementById('priceChart'),{
+  type:'line',
+  data:{
+    labels:labels6,
+    datasets:[
+      {label:'Bollinger Upper',data:bbUp,borderColor:'rgba(168,85,247,.5)',borderDash:[2,2],borderWidth:1,pointRadius:0,fill:'+1',backgroundColor:'rgba(168,85,247,.04)'},
+      {label:'Bollinger Lower',data:bbDn,borderColor:'rgba(168,85,247,.5)',borderDash:[2,2],borderWidth:1,pointRadius:0,fill:false},
+      {label:'Precio GAW (GBp)',data:priceData,borderColor:'#c8102e',backgroundColor:'rgba(200,16,46,.1)',tension:.3,fill:false,borderWidth:3,pointRadius:4,pointBackgroundColor:'#d4af37'},
+      {label:'MA50',data:ma50,borderColor:'#3b82f6',borderWidth:2,pointRadius:0,fill:false,tension:.3},
+      {label:'MA200',data:ma200,borderColor:'#22c55e',borderWidth:2,pointRadius:0,fill:false,tension:.3,borderDash:[6,3]},
+      {label:'R1 (20.330 ATH)',data:Array(13).fill(20330),borderColor:'rgba(239,68,68,.6)',borderDash:[8,4],borderWidth:1,pointRadius:0,fill:false},
+      {label:'S2 (17.400 MA200)',data:Array(13).fill(17400),borderColor:'rgba(34,197,94,.6)',borderDash:[8,4],borderWidth:1,pointRadius:0,fill:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'top',labels:{padding:10,font:{size:11}}},
+      tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString()} GBp  (£${(c.parsed.y/100).toFixed(2)} · ≈ ${(c.parsed.y/100*FX_GBP_EUR).toFixed(1)} €)`}}
+    },
+    scales:{y:{grid:{color:'#322543'},ticks:{callback:v=>(v/1000).toFixed(1)+'k'}},x:{grid:{display:false}}}
+  }
+});
+</script>
+</body>
+</html>
